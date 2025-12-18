@@ -30,7 +30,43 @@ function isPangram(sentence, letters) {
   console.log(sentSet);
   console.log(letSet);
 
+  // compare sets using .has();
+  // for (let i = 0; i < letSet.size; i++) {
+  //  sentSet.has(i)
+  //}
+
+  for (const letter of letSet) {
+    if (!sentSet.has(letter)) {
+      return false;
+    }
+  }
+  for (const letter of sentSet) {
+    if (!letSet.has(letter)) {
+      return false;
+    }
+  }
+  return true;
   // compare sets....
+  // add them and check same length
+  // console.log(sentSet.size)
+  // const combined = sentSet.add(letSet)
+  // console.log(sentSet.size)
+  // if (combined.size === letSet.size) {
+  //   return true
+  // }
+  //return false
+  // compare arrays...
+  // const sentArr = Array.from(sentSet)
+  // const letArr = Array.from(letSet)
+
+  // helper
+  //function compare(a, b) {
+  //  for (let i = 0; i < a.length; i++) {
+  //    if (a[i] === b[i]) {
+  //      console.log("true")
+  //    }
+  //  }
+  //}
 
   // return sentence;
 }
