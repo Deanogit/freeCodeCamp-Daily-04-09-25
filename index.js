@@ -5,3 +5,29 @@
 // The original vowel should keeps its case.
 // Repeated vowels should be lowercase.
 // All non-vowel characters should keep their original case.
+
+function repeatVowels(str) {
+  // console.log(str)
+  let counter = 0;
+  const result = [];
+  const regex = /[aeiou]/i;
+  const arr = str.split('');
+  arr.forEach((x) => {
+    result.push(x);
+    if (regex.test(x)) {
+      counter++;
+
+      const extraCopies = counter - 1;
+      for (let i = 0; i < extraCopies; i++) {
+        result.push(x.toLowerCase());
+      }
+
+      //result.push(x)
+    }
+    console.log(x);
+  });
+  console.log(counter);
+  console.log(result);
+  return result.join('');
+  //return str;
+}
