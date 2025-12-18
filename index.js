@@ -3,3 +3,34 @@
 
 // Ignore non-alphabetical characters in the word or sentence.
 // Ignore letter casing in the word or sentence.
+
+function isPangram(sentence, letters) {
+  // console.log(sentence, letters)
+  // word uses all letters
+  const sentSet = new Set();
+  const letSet = new Set();
+  // sanitise
+  const regex = /[a-z]/;
+  letters
+    .toLowerCase()
+    .split('')
+    .forEach((x) => {
+      if (regex.test(x)) {
+        letSet.add(x);
+      }
+    });
+  sentence
+    .toLowerCase()
+    .split('')
+    .forEach((x) => {
+      if (regex.test(x)) {
+        sentSet.add(x);
+      }
+    });
+  console.log(sentSet);
+  console.log(letSet);
+
+  // compare sets....
+
+  // return sentence;
+}
